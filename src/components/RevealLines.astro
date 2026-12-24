@@ -1,0 +1,27 @@
+---
+interface Props {
+  lines: readonly string[];
+}
+
+const { lines } = Astro.props;
+---
+
+{lines.map((line) => (
+  <span class="line">
+    <span class="text" data-reveal-line>
+      {line}
+    </span>
+  </span>
+))}
+
+<style>
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.06em;
+  }
+
+  .text {
+    display: block;
+  }
+</style>

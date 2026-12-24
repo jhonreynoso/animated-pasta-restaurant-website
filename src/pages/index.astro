@@ -1,0 +1,27 @@
+---
+import diningRoomPhoto from '../assets/images/scenery/dining-room.webp';
+import SiteHeader from '../components/SiteHeader.astro';
+import { DISHES } from '../data/dishes';
+import { dishPhoto } from '../data/images';
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { dishTheme } from '../scripts/lib/dish-theme';
+
+const [firstDish] = DISHES;
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  themeColor={firstDish.colors.background}
+  preloadImage={dishPhoto(firstDish)}
+  socialImage={diningRoomPhoto}
+  rootStyle={dishTheme(firstDish)}
+>
+  <SiteHeader />
+  <main id="contenido" tabindex="-1"></main>
+</BaseLayout>
+
+<script>
+  import '../scripts/main';
+</script>

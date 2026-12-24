@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light;
+
+  --color-cream: #fff3df;
+  --color-ink: #241009;
+  --color-red: #bd1a17;
+  --color-amber: #ffb43a;
+  --font-display: 'Passion One', impact, sans-serif;
+  --font-body: 'Karla Variable', system-ui, sans-serif;
+  --page-margin: max(5vw, 16px);
+}

@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/karla/wght.css';
+import '@fontsource/passion-one/900.css';
+import '../styles/global.css';
+import passionOneUrl from '@fontsource/passion-one/files/passion-one-latin-900-normal.woff2?url';
+import type { ImageMetadata } from 'astro';
+import faviconUrl from '../assets/favicon.svg?url';
+import type { StyleDeclarations } from '../scripts/lib/styles';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Color of the browser interface on mobile. */
+  themeColor: string;
+  /** Largest image above the fold, requested before the styles are parsed. */
+  preloadImage: ImageMetadata;
+  socialImage: ImageMetadata;
+  /** Custom properties for the whole document. */
+  rootStyle: StyleDeclarations;
+}
+
+const { title, description, themeColor, preloadImage, socialImage, rootStyle } = Astro.props;
+// Social networks only accept absolute addresses, which need SITE_URL at build time.
+const socialImageUrl = Astro.site && new URL(socialImage.src, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es" style={rootStyle}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    <link rel="preload" as="font" type="font/woff2" href={passionOneUrl} crossorigin />
+    <link rel="preload" as="image" href={preloadImage.src} fetchpriority="high" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 40;
+    top: 12px;
+    left: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--color-ink);
+    color: var(--color-cream);
+
+    &:not(:focus) {
+      transform: translateY(-200%);
+    }
+  }
+</style>
