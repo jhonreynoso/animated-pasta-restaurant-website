@@ -1,0 +1,143 @@
+---
+import woodenTable from '../../assets/images/scenery/wooden-table.webp';
+import { DISHES } from '../../data/dishes';
+import { dishPhoto, ingredientPhoto } from '../../data/images';
+import { dishPlacement, ingredientPlacement, TABLE_TILT } from '../../scripts/hero/table-geometry';
+import Photo from '../Photo.astro';
+---
+
+<div class="table" style={{ '--table-tilt': TABLE_TILT }} data-hero-table-layer>
+  <div class="rim"></div>
+  <div class="top">
+    <Photo class="wood" photo={woodenTable} alt="" loading="eager" />
+  </div>
+  {DISHES.map((dish, i) => (
+    <Photo
+      class="ingredient"
+      photo={ingredientPhoto(dish.tableIngredient)}
+      alt=""
+      loading="eager"
+      style={ingredientPlacement(i, DISHES.length, 0)}
+      data-table-ingredient
+    />
+  ))}
+  {DISHES.map((dish, i) => (
+    <button
+      type="button"
+      class="dish"
+      aria-label={dish.name}
+      aria-pressed={i === 0 ? 'true' : 'false'}
+      style={dishPlacement(i, DISHES.length, 0)}
+      data-table-dish
+    >
+      <Photo
+        class="dish-photo"
+        photo={dishPhoto(dish)}
+        alt=""
+        loading="eager"
+        draggable="false"
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+      />
+    </button>
+  ))}
+</div>
+
+<style>
+  /* A point at the center of the table: everything on it is placed from here. */
+  .table {
+    position: absolute;
+    z-index: 2;
+    top: var(--table-center-y);
+    left: var(--table-center-x);
+    width: 0;
+    height: 0;
+  }
+
+  .rim,
+  .top {
+    position: absolute;
+    top: calc(var(--table-size) / -2);
+    left: calc(var(--table-size) / -2);
+    width: var(--table-size);
+    height: var(--table-size);
+    border-radius: 50%;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+  }
+
+  .rim {
+    background: linear-gradient(90deg, #3a1d0a, #8a5426 30%, #a8682f 50%, #6d3f1a 75%, #331908);
+    box-shadow: 0 calc(var(--table-size) * 0.12) calc(var(--table-size) * 0.12) #0007;
+    transform: translateY(calc(var(--table-size) * 0.032)) scaleY(var(--table-tilt));
+
+    &::after {
+      box-shadow: inset 0 calc(var(--table-size) * -0.012) 0 #ffd9a02e;
+    }
+  }
+
+  .top {
+    transform: scaleY(var(--table-tilt));
+
+    &::after {
+      background:
+        radial-gradient(circle at 34% 24%, #ffe9c455, #fff0 38%),
+        radial-gradient(circle at 50% 50%, #0000 62%, #1d0a0288);
+    }
+  }
+
+  .wood {
+    width: 100%;
+    border-radius: 50%;
+    transform: rotate(var(--table-angle, 0deg));
+    will-change: transform;
+  }
+
+  /* --x, --y, --scale and --turn come from table-geometry.ts. */
+  .ingredient,
+  .dish {
+    position: absolute;
+    top: calc(var(--item-size) / -2);
+    left: calc(var(--item-size) / -2);
+    width: var(--item-size);
+    transform: translate(calc(var(--x) * var(--table-size)), calc(var(--y) * var(--table-size)))
+      scale(var(--scale)) rotate(var(--turn, 0deg));
+  }
+
+  .ingredient {
+    --item-size: calc(var(--table-size) * 0.085);
+
+    max-width: none;
+    filter: drop-shadow(0 7px 5px #0009);
+    pointer-events: none;
+  }
+
+  .dish {
+    --item-size: calc(var(--table-size) * 0.4);
+
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    will-change: transform;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 64% 14% 6%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, #0009, #0000);
+    }
+  }
+
+  .dish-photo {
+    position: relative;
+    width: 100%;
+    pointer-events: none;
+  }
+</style>

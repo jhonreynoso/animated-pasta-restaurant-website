@@ -1,0 +1,21 @@
+import { gsap, MOBILE_QUERY, MOTION_QUERY, ScrollTrigger } from '../lib/motion';
+import { heroScene } from './hero-scene';
+
+/**
+ * Scenes are created in document order: each pin pushes down what follows, so ScrollTrigger
+ * must have measured it before it measures the next scenes.
+ */
+export function initScrollScenes(): void {
+  gsap
+    .matchMedia()
+    .add({ allowsMotion: MOTION_QUERY, isMobile: MOBILE_QUERY }, ({ conditions }) => {
+      if (!conditions?.allowsMotion) return;
+      heroScene();
+    });
+
+  const refresh = () => {
+    ScrollTrigger.refresh();
+  };
+  window.addEventListener('load', refresh);
+  void document.fonts.ready.then(refresh);
+}

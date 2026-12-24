@@ -1,0 +1,85 @@
+---
+import type { Dish } from '../../data/dishes';
+import { blurredIngredientPhoto, ingredientPhoto } from '../../data/images';
+import Photo from '../Photo.astro';
+
+interface Props {
+  dish: Dish;
+}
+
+interface Placement {
+  /** Left edge, in percent of the hero. */
+  x: number;
+  /** Top edge, in percent of the hero. */
+  y: number;
+  /** Width in `vw`. */
+  size: number;
+}
+
+interface Spot {
+  desktop: Placement;
+  /** Only when it differs from desktop. */
+  mobile?: Placement;
+  /** How much it reacts to the pointer; closer ingredients move more. */
+  depth: number;
+}
+
+const SHARP_SPOTS = [
+  { desktop: { x: 7, y: 20, size: 11 }, depth: 1.2 },
+  { desktop: { x: 84, y: 17, size: 8.5 }, depth: 1 },
+  { desktop: { x: 19, y: 45, size: 5 }, mobile: { x: 42, y: 24, size: 5 }, depth: 0.6 },
+  { desktop: { x: 88, y: 41, size: 4.5 }, mobile: { x: 64, y: 31, size: 5 }, depth: 0.5 },
+] as const satisfies readonly Spot[];
+const BLURRED_SPOT: Spot = {
+  desktop: { x: 64, y: 85, size: 13 },
+  mobile: { x: 91, y: 62, size: 16 },
+  depth: 2.2,
+};
+
+const { dish } = Astro.props;
+const [first, second, third, fourth] = dish.floatingIngredients;
+const items = [
+  { spot: SHARP_SPOTS[0], photo: ingredientPhoto(first) },
+  { spot: SHARP_SPOTS[1], photo: ingredientPhoto(second) },
+  { spot: SHARP_SPOTS[2], photo: ingredientPhoto(third) },
+  { spot: SHARP_SPOTS[3], photo: ingredientPhoto(fourth) },
+  { spot: BLURRED_SPOT, photo: blurredIngredientPhoto(dish.blurredIngredient) },
+];
+
+const spotStyle = ({ desktop, mobile = desktop }: Spot) => ({
+  '--x': `${desktop.x}%`,
+  '--y': `${desktop.y}%`,
+  '--size': desktop.size,
+  '--mobile-x': `${mobile.x}%`,
+  '--mobile-y': `${mobile.y}%`,
+  '--mobile-size': mobile.size,
+});
+---
+
+{items.map(({ spot, photo }) => (
+  <div class="spot" style={spotStyle(spot)} data-depth={spot.depth}>
+    <Photo class="photo" photo={photo} alt="" loading="eager" />
+  </div>
+))}
+
+<style>
+  .spot {
+    --width: var(--size);
+
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: max(calc(var(--width) * 1vw), calc(var(--width) * 7px));
+
+    @media (width < 900px) {
+      --width: var(--mobile-size);
+
+      top: var(--mobile-y);
+      left: var(--mobile-x);
+    }
+  }
+
+  .photo {
+    width: 100%;
+  }
+</style>

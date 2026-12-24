@@ -1,0 +1,22 @@
+---
+import { DISHES } from '../../data/dishes';
+import FloatingIngredientSet from './FloatingIngredientSet.astro';
+---
+
+<div class="floating" aria-hidden="true" data-variant-slot="floating-ingredients">
+  <FloatingIngredientSet dish={DISHES[0]} />
+</div>
+{DISHES.map((dish) => (
+  <template data-variant="floating-ingredients">
+    <FloatingIngredientSet dish={dish} />
+  </template>
+))}
+
+<style>
+  .floating {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+  }
+</style>

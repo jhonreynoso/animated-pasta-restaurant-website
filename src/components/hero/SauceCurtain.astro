@@ -1,0 +1,40 @@
+---
+import { DESKTOP_DRIPS } from '../../scripts/hero/drip-count';
+
+const drips = Array.from({ length: DESKTOP_DRIPS });
+---
+
+<svg class="sauce" aria-hidden="true" data-sauce>
+  <path class="back" data-sauce-back></path>
+  <path data-sauce-front></path>
+  <g class="highlights">
+    {drips.map(() => (
+      <g data-drip-highlight>
+        <path data-streak />
+        <path data-glint />
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .sauce {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--sauce-color);
+  }
+
+  .back {
+    opacity: 0.5;
+  }
+
+  .highlights {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+</style>

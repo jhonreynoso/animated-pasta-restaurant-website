@@ -1,0 +1,35 @@
+---
+import paintedPlate from '../../assets/images/scenery/painted-plate.webp';
+import Photo from '../Photo.astro';
+---
+
+<div class="painted-plate" aria-hidden="true" data-hero-table-layer>
+  <Photo class="photo" photo={paintedPlate} alt="" loading="eager" />
+</div>
+
+<style>
+  .painted-plate {
+    --plate-size: calc(var(--table-size) * 0.54);
+
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--table-center-y) - var(--table-size) * 0.47);
+    left: calc(var(--table-center-x) - var(--plate-size) / 2);
+    width: var(--plate-size);
+
+    @media (width < 900px) {
+      --plate-size: calc(var(--table-size) * 0.46);
+
+      top: calc(var(--table-center-y) - var(--table-size) * 0.42);
+    }
+  }
+
+  .photo {
+    width: 100%;
+    border-radius: 50%;
+    box-shadow: 0 14px 40px #0006;
+
+    /* Slower than the table, because it hangs behind it. */
+    transform: rotate(calc(var(--table-angle, 0deg) * 0.8));
+  }
+</style>

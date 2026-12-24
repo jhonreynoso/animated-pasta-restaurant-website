@@ -1,0 +1,107 @@
+---
+import { DISHES, type Dish } from '../../data/dishes';
+import { formatPosition } from '../../scripts/lib/format';
+
+interface Props {
+  dish: Dish;
+}
+
+const { dish } = Astro.props;
+---
+
+<div class="info">
+  <div data-dish-info>
+    <p class="position display" data-hero-fade>
+      <span data-dish-position>{formatPosition(0)}</span>
+      <small>de {DISHES.length}</small>
+    </p>
+    <h2 class="name" data-dish-name data-hero-fade>
+      {dish.name}
+    </h2>
+    <p class="description" data-dish-description data-hero-fade>
+      {dish.description}
+    </p>
+  </div>
+  <div class="controls">
+    <button type="button" class="control" aria-label="Plato anterior" data-previous-dish>
+      ←
+    </button>
+    <button type="button" class="control" aria-label="Plato siguiente" data-next-dish>
+      →
+    </button>
+    <button type="button" class="control toggle" data-autoplay-toggle>
+      Pausar
+    </button>
+  </div>
+</div>
+
+<style>
+  .info {
+    position: absolute;
+    z-index: 5;
+    bottom: 6svh;
+    left: max(4vw, 16px);
+    width: min(calc(var(--table-center-x) - var(--table-size) / 2 - 5vw), 310px);
+
+    @media (width < 900px) {
+      right: 16px;
+      bottom: 18px;
+      width: auto;
+
+      /* Room for the price. */
+      padding-right: 104px;
+    }
+  }
+
+  .position {
+    font-size: clamp(44px, 4.6vw, 68px);
+
+    & small {
+      margin-left: 6px;
+      font: 600 15px/1 var(--font-body);
+      text-transform: none;
+    }
+
+    @media (width < 900px) {
+      font-size: 38px;
+    }
+  }
+
+  .name {
+    font-size: clamp(32px, 3.2vw, 46px);
+
+    @media (width < 900px) {
+      font-size: 30px;
+    }
+  }
+
+  .description {
+    margin: 8px 0 16px;
+
+    @media (width < 900px) {
+      margin: 4px 0 10px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .control {
+    width: 50px;
+    padding: 0;
+    border: 2px solid currentcolor;
+    background: none;
+    color: inherit;
+  }
+
+  .toggle {
+    width: auto;
+    padding: 0 14px;
+    border-color: transparent;
+  }
+</style>

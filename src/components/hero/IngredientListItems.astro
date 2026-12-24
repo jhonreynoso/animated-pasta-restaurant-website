@@ -1,0 +1,34 @@
+---
+import type { Dish } from '../../data/dishes';
+import { ingredientPhoto } from '../../data/images';
+import { INGREDIENT_LABELS } from '../../data/ingredients';
+import Photo from '../Photo.astro';
+
+interface Props {
+  dish: Dish;
+}
+
+const ingredients = [...new Set(Astro.props.dish.floatingIngredients)];
+---
+
+{ingredients.map((id) => (
+  <li class="item">
+    {INGREDIENT_LABELS[id]}
+    <Photo class="photo" photo={ingredientPhoto(id)} alt="" loading="eager" />
+  </li>
+))}
+
+<style>
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .photo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+</style>

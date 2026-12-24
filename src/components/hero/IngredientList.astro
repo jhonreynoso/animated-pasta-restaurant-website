@@ -1,0 +1,40 @@
+---
+import { DISHES } from '../../data/dishes';
+import IngredientListItems from './IngredientListItems.astro';
+---
+
+<ul
+  class="ingredients"
+  aria-label="Ingredientes"
+  data-variant-slot="ingredient-list"
+  data-hero-fade
+>
+  <IngredientListItems dish={DISHES[0]} />
+</ul>
+{DISHES.map((dish) => (
+  <template data-variant="ingredient-list">
+    <IngredientListItems dish={dish} />
+  </template>
+))}
+
+<style>
+  .ingredients {
+    position: absolute;
+    z-index: 5;
+    right: max(4vw, 16px);
+
+    /* Right above the price. */
+    bottom: calc(6svh + clamp(60px, 8vw, 120px));
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    list-style: none;
+
+    @media (width < 900px) {
+      display: none;
+    }
+  }
+</style>

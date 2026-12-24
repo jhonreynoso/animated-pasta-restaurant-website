@@ -1,0 +1,65 @@
+---
+import { DISHES } from '../../data/dishes';
+import { formatPrice } from '../../scripts/lib/format';
+import DishInfo from './DishInfo.astro';
+import FloatingIngredients from './FloatingIngredients.astro';
+import HeroWord from './HeroWord.astro';
+import IngredientList from './IngredientList.astro';
+import PaintedPlate from './PaintedPlate.astro';
+import SauceCurtain from './SauceCurtain.astro';
+import ServingTable from './ServingTable.astro';
+
+const [firstDish] = DISHES;
+---
+
+<section class="hero" aria-label="Platos" data-hero>
+  <SauceCurtain />
+  <PaintedPlate />
+  <HeroWord word={firstDish.word} />
+  <ServingTable />
+  <FloatingIngredients />
+  <IngredientList />
+  <DishInfo dish={firstDish} />
+  <p class="price display" data-dish-price data-hero-fade>
+    {formatPrice(firstDish.price)}
+  </p>
+</section>
+
+<style>
+  .hero {
+    /* Shared by the table, the painted plate and the texts that must not touch them. */
+    --table-size: min(60vw, 114svh);
+    --table-center-x: 57%;
+    --table-center-y: 63%;
+
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--dish-background);
+    color: var(--dish-text);
+
+    /* Horizontal swipes change the dish; the browser keeps scrolling and zooming. */
+    touch-action: pan-y pinch-zoom;
+
+    @media (width < 900px) {
+      --table-size: min(142vw, 86svh);
+      --table-center-x: 50%;
+      --table-center-y: 55%;
+    }
+  }
+
+  .price {
+    position: absolute;
+    z-index: 5;
+    right: max(4vw, 16px);
+    bottom: 6svh;
+    font-size: clamp(60px, 8vw, 120px);
+
+    @media (width < 900px) {
+      bottom: 78px;
+      font-size: 60px;
+    }
+  }
+</style>

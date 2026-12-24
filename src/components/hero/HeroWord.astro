@@ -1,0 +1,52 @@
+---
+import { letterCount, splitLetters } from '../../scripts/hero/letters';
+
+interface Props {
+  word: string;
+}
+
+const { word } = Astro.props;
+---
+
+<h1
+  class="hero-word"
+  aria-label={word}
+  style={{ '--letter-count': letterCount(word) }}
+  data-hero-word
+>
+  {splitLetters(word).map((character) => (
+    <span class="letter" aria-hidden="true" data-letter>
+      {character}
+    </span>
+  ))}
+</h1>
+<template data-letter-template>
+  <span class="letter" aria-hidden="true" data-letter></span>
+</template>
+
+<style>
+  .hero-word {
+    position: absolute;
+    z-index: 1;
+    top: max(66px, 9svh);
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    padding-top: 0.06em;
+    color: var(--dish-accent);
+    font-size: min(calc(140vw / var(--letter-count)), 44svh);
+    line-height: 0.86;
+    text-align: center;
+    white-space: nowrap;
+
+    @media (width < 900px) {
+      top: 70px;
+      font-size: min(calc(142vw / var(--letter-count)), 24svh);
+    }
+  }
+
+  .letter {
+    display: inline-block;
+    will-change: transform;
+  }
+</style>
