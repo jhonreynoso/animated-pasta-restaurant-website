@@ -1,0 +1,33 @@
+---
+import { SITE } from '../../data/site';
+import RevealLines from '../RevealLines.astro';
+import ReservationForm from './ReservationForm.astro';
+---
+
+<section class="reservation" id="reserva" aria-labelledby="reservation-heading" data-reservation>
+  <h2 class="heading" id="reservation-heading">
+    <RevealLines lines={SITE.reservation.headingLines} />
+  </h2>
+  <ReservationForm />
+</section>
+
+<style>
+  .reservation {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 6vw;
+    padding: 12vh var(--page-margin);
+    background: var(--color-cream);
+
+    @media (width < 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+  }
+
+  .heading {
+    color: var(--color-red);
+    font-size: clamp(56px, 9vw, 140px);
+  }
+</style>

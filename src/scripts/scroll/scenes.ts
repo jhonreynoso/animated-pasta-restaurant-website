@@ -3,6 +3,7 @@ import { diningRoomScene } from './dining-room-scene';
 import { heroScene } from './hero-scene';
 import { menuScene } from './menu-scene';
 import { orderScene } from './order-scene';
+import { reservationScene } from './reservation-scene';
 import { ribbonScene } from './ribbon-scene';
 
 /**
@@ -19,6 +20,7 @@ export function initScrollScenes(): void {
       diningRoomScene(Boolean(conditions.isMobile));
       ribbonScene();
       orderScene();
+      reservationScene();
     });
 
   const refresh = () => {
