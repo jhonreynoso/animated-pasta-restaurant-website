@@ -2,6 +2,7 @@
 import diningRoomPhoto from '../assets/images/scenery/dining-room.webp';
 import SiteHeader from '../components/SiteHeader.astro';
 import HeroSection from '../components/hero/HeroSection.astro';
+import MenuSection from '../components/menu/MenuSection.astro';
 import { DISHES } from '../data/dishes';
 import { dishPhoto } from '../data/images';
 import { SITE } from '../data/site';
@@ -22,6 +23,7 @@ const [firstDish] = DISHES;
   <SiteHeader />
   <main id="contenido" tabindex="-1">
     <HeroSection />
+    <MenuSection />
   </main>
 </BaseLayout>
 

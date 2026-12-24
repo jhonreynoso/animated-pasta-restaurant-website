@@ -1,0 +1,23 @@
+---
+import { DISHES } from '../../data/dishes';
+import { SITE } from '../../data/site';
+import RevealLines from '../RevealLines.astro';
+import MenuSheet from './MenuSheet.astro';
+---
+
+<section id="carta" aria-labelledby="menu-heading" data-menu>
+  <h2 class="heading" id="menu-heading">
+    <RevealLines lines={SITE.menu.headingLines} />
+  </h2>
+  {DISHES.map((dish) => (
+    <MenuSheet dish={dish} />
+  ))}
+</section>
+
+<style>
+  .heading {
+    padding: 12vh var(--page-margin) 7vh;
+    color: var(--color-red);
+    font-size: clamp(56px, 11vw, 170px);
+  }
+</style>

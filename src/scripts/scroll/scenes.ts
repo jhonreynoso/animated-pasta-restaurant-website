@@ -1,5 +1,6 @@
 import { gsap, MOBILE_QUERY, MOTION_QUERY, ScrollTrigger } from '../lib/motion';
 import { heroScene } from './hero-scene';
+import { menuScene } from './menu-scene';
 
 /**
  * Scenes are created in document order: each pin pushes down what follows, so ScrollTrigger
@@ -11,6 +12,7 @@ export function initScrollScenes(): void {
     .add({ allowsMotion: MOTION_QUERY, isMobile: MOBILE_QUERY }, ({ conditions }) => {
       if (!conditions?.allowsMotion) return;
       heroScene();
+      menuScene();
     });
 
   const refresh = () => {

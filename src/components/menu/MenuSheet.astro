@@ -1,0 +1,145 @@
+---
+import type { Dish } from '../../data/dishes';
+import { dishPhoto, ingredientPhoto } from '../../data/images';
+import { dishTheme } from '../../scripts/lib/dish-theme';
+import { formatPrice } from '../../scripts/lib/format';
+import Photo from '../Photo.astro';
+
+interface Props {
+  dish: Dish;
+}
+
+const { dish } = Astro.props;
+const [topIngredient, bottomIngredient] = dish.floatingIngredients;
+---
+
+<article class="sheet" style={dishTheme(dish)} data-menu-sheet>
+  <div class="ghost display" aria-hidden="true" data-sheet-ghost>
+    {dish.word}
+  </div>
+  <Photo
+    class="ingredient ingredient-top"
+    photo={ingredientPhoto(topIngredient)}
+    alt=""
+    data-sheet-ingredient="top"
+  />
+  <Photo
+    class="ingredient ingredient-bottom"
+    photo={ingredientPhoto(bottomIngredient)}
+    alt=""
+    data-sheet-ingredient="bottom"
+  />
+  <Photo
+    class="photo"
+    photo={dishPhoto(dish)}
+    alt={`${dish.name} en plato de barro`}
+    data-sheet-photo
+  />
+  <div>
+    <h3 class="heading">{dish.word}</h3>
+    <p class="description">
+      {dish.name}. {dish.description}
+    </p>
+    <p class="price display">{formatPrice(dish.price)}</p>
+  </div>
+</article>
+
+<style>
+  /* Sheets stick to the top, so each one covers the previous one. */
+  .sheet {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 4vw;
+    height: 100svh;
+    min-height: 540px;
+    overflow: hidden;
+    padding: 0 var(--page-margin);
+    background: var(--dish-background);
+    box-shadow: 0 -20px 50px #0004;
+    color: var(--dish-text);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: var(--shade, 0);
+      pointer-events: none;
+    }
+
+    @media (width < 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      gap: 10px;
+    }
+  }
+
+  .photo {
+    justify-self: center;
+    width: min(100%, 96svh);
+    filter: drop-shadow(0 40px 30px #0006);
+
+    @media (width < 900px) {
+      width: min(100%, 52svh);
+    }
+  }
+
+  .heading {
+    color: var(--dish-accent);
+    font-size: min(5.7vw, 104px);
+
+    @media (width < 900px) {
+      font-size: 14.5vw;
+    }
+  }
+
+  .description {
+    max-width: 36ch;
+    margin: 14px 0 18px;
+    font-size: 19px;
+
+    @media (width < 900px) {
+      margin: 8px 0;
+      font-size: 17px;
+    }
+  }
+
+  .price {
+    font-size: 52px;
+  }
+
+  .ghost {
+    position: absolute;
+    right: -2vw;
+    bottom: -0.12em;
+    color: transparent;
+    font-size: 31vw;
+    white-space: nowrap;
+    opacity: 0.42;
+    pointer-events: none;
+    -webkit-text-stroke: 2px var(--dish-accent);
+  }
+
+  .ingredient {
+    position: absolute;
+    width: clamp(60px, 9vw, 140px);
+    filter: drop-shadow(0 18px 14px #0006);
+
+    @media (width < 900px) {
+      width: 64px;
+    }
+  }
+
+  .ingredient-top {
+    top: 14%;
+    left: 5%;
+  }
+
+  .ingredient-bottom {
+    bottom: 8%;
+    left: 50%;
+  }
+</style>
