@@ -2,6 +2,7 @@ import { gsap, MOBILE_QUERY, MOTION_QUERY, ScrollTrigger } from '../lib/motion';
 import { diningRoomScene } from './dining-room-scene';
 import { heroScene } from './hero-scene';
 import { menuScene } from './menu-scene';
+import { ribbonScene } from './ribbon-scene';
 
 /**
  * Scenes are created in document order: each pin pushes down what follows, so ScrollTrigger
@@ -15,6 +16,7 @@ export function initScrollScenes(): void {
       heroScene();
       menuScene();
       diningRoomScene(Boolean(conditions.isMobile));
+      ribbonScene();
     });
 
   const refresh = () => {
