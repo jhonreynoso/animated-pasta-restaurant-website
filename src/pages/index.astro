@@ -5,6 +5,7 @@ import DishRibbon from '../components/DishRibbon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import HeroSection from '../components/hero/HeroSection.astro';
 import MenuSection from '../components/menu/MenuSection.astro';
+import OrderSection from '../components/order/OrderSection.astro';
 import { DISHES } from '../data/dishes';
 import { dishPhoto } from '../data/images';
 import { SITE } from '../data/site';
@@ -28,6 +29,7 @@ const [firstDish] = DISHES;
     <MenuSection />
     <DiningRoomSection />
     <DishRibbon />
+    <OrderSection />
   </main>
 </BaseLayout>
 

@@ -1,0 +1,92 @@
+---
+import woodenTable from '../../assets/images/scenery/wooden-table.webp';
+import { DISHES } from '../../data/dishes';
+import { dishPhoto } from '../../data/images';
+import Photo from '../Photo.astro';
+
+/** The first dish starts on the left, next to the summary. */
+const START_DEG = 180;
+const spacingDeg = 360 / DISHES.length;
+---
+
+<div class="sun" aria-hidden="true" data-order-sun></div>
+<div class="table" data-order-table>
+  <Photo class="wood" photo={woodenTable} alt="" />
+  {DISHES.map((dish, i) => (
+    <button
+      type="button"
+      class="dish"
+      aria-label={`Sumar ${dish.name}`}
+      style={{ '--start-angle': `${START_DEG + i * spacingDeg}deg` }}
+      data-order-dish
+    >
+      <Photo class="dish-photo" photo={dishPhoto(dish)} alt="" />
+    </button>
+  ))}
+</div>
+
+<style>
+  .sun {
+    --sun-size: calc(var(--table-size) * 1.32);
+
+    position: absolute;
+    top: calc(50% - var(--sun-size) / 2);
+    right: calc(-9vw - var(--table-size) * 0.16);
+    width: var(--sun-size);
+    height: var(--sun-size);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-red) 78%, #0000 78.4%),
+      repeating-conic-gradient(var(--color-red) 0 6deg, #0000 6deg 12deg);
+    mask: radial-gradient(closest-side, #000 98%, #0000);
+
+    @media (width < 900px) {
+      --sun-size: calc(var(--table-size) * 1.2);
+
+      inset: auto auto calc(var(--table-size) * -0.4) calc(50% - var(--sun-size) / 2);
+    }
+  }
+
+  .table {
+    position: absolute;
+    top: calc(50% - var(--table-size) / 2);
+    right: -9vw;
+    width: var(--table-size);
+    height: var(--table-size);
+
+    @media (width < 900px) {
+      inset: auto auto calc(var(--table-size) * -0.3) calc(50% - var(--table-size) / 2);
+    }
+  }
+
+  .wood {
+    width: 100%;
+    border-radius: 50%;
+    transform: rotate(var(--spin, 0deg));
+  }
+
+  /* Dishes travel with the table but stay upright. */
+  .dish {
+    --angle: calc(var(--start-angle) + var(--spin, 0deg));
+
+    position: absolute;
+    top: calc(50% + sin(var(--angle)) * 31%);
+    left: calc(50% + cos(var(--angle)) * 31%);
+    width: 32%;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    transform: translate(-50%, -50%);
+  }
+
+  .dish-photo {
+    filter: drop-shadow(0 14px 10px #0008);
+    transition: transform 0.25s;
+  }
+
+  .dish:hover .dish-photo {
+    transform: scale(1.07);
+  }
+</style>

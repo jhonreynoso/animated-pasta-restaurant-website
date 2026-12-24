@@ -1,0 +1,128 @@
+---
+import { DISHES } from '../../data/dishes';
+import { SITE } from '../../data/site';
+import { formatPrice } from '../../scripts/lib/format';
+import { orderTotal } from '../../scripts/order/order';
+
+const { heading, text } = SITE.order;
+const startingTotal = orderTotal(
+  DISHES.map((dish) => dish.startingQuantity),
+  DISHES.map((dish) => dish.price),
+);
+---
+
+<div class="summary">
+  <h2 class="heading" id="order-heading">
+    {heading}
+  </h2>
+  <p class="text">{text}</p>
+  <ul class="list">
+    {DISHES.map(({ word, startingQuantity }) => (
+      <li class="item">
+        <span>
+          <span data-quantity>{startingQuantity}</span> × {word}
+        </span>
+        <span class="actions">
+          <button type="button" class="action" aria-label={`Quitar ${word}`} data-remove-dish>
+            −
+          </button>
+          <button type="button" class="action" aria-label={`Sumar ${word}`} data-add-dish>
+            +
+          </button>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="total" aria-live="polite" aria-atomic="true">
+    <span>Total</span>
+    <span class="amount display" data-order-total>
+      {formatPrice(startingTotal)}
+    </span>
+  </p>
+</div>
+
+<style>
+  .summary {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: var(--page-margin);
+    width: min(32vw, 420px);
+    transform: translateY(-50%);
+
+    @media (width < 900px) {
+      top: 72px;
+      right: 16px;
+      width: auto;
+      transform: none;
+    }
+  }
+
+  .heading {
+    margin-bottom: 14px;
+    color: var(--color-amber);
+    font-size: clamp(44px, 5.8vw, 92px);
+
+    @media (width < 900px) {
+      margin-bottom: 6px;
+      font-size: 42px;
+    }
+  }
+
+  .text {
+    @media (width < 900px) {
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+
+  .list {
+    display: grid;
+    gap: 2px;
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+
+    @media (width < 900px) {
+      gap: 0;
+      margin: 8px 0;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-top: 1px solid #fff3;
+
+    @media (width < 900px) {
+      padding: 0;
+    }
+  }
+
+  .action {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 22px;
+  }
+
+  .total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 3px solid var(--color-amber);
+  }
+
+  .amount {
+    font-size: 44px;
+
+    @media (width < 900px) {
+      font-size: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import OrderSummary from './OrderSummary.astro';
+import OrderTable from './OrderTable.astro';
+---
+
+<section class="order" id="pedido" aria-labelledby="order-heading" data-order>
+  <div class="stage" data-order-stage>
+    <OrderSummary />
+    <OrderTable />
+  </div>
+</section>
+
+<style>
+  .order {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  .stage {
+    --table-size: min(62vw, 112svh);
+
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+
+    @media (width < 900px) {
+      --table-size: min(118vw, 56svh);
+
+      min-height: 780px;
+    }
+  }
+</style>
