@@ -1,0 +1,68 @@
+---
+import { ingredientPhoto } from '../data/images';
+import type { IngredientId } from '../data/ingredients';
+import { SITE } from '../data/site';
+import Photo from './Photo.astro';
+
+interface FallingIngredient {
+  id: IngredientId;
+  position: { top: string; left?: string; right?: string };
+}
+
+const fallingIngredients: FallingIngredient[] = [
+  { id: 'tomato', position: { top: '22%', left: '8%' } },
+  { id: 'basil', position: { top: '14%', right: '9%' } },
+  { id: 'garlic', position: { top: '10%', left: '44%' } },
+  { id: 'chili', position: { top: '34%', right: '30%' } },
+];
+---
+
+<section class="closing" aria-label="Cierre" data-closing>
+  <p class="disclaimer">{SITE.disclaimer}</p>
+  {fallingIngredients.map(({ id, position }) => (
+    <Photo
+      class="ingredient"
+      photo={ingredientPhoto(id)}
+      alt=""
+      style={position}
+      data-closing-ingredient
+    />
+  ))}
+  <p class="brand display" data-closing-brand>
+    {SITE.brand}
+  </p>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    height: 92svh;
+    min-height: 480px;
+    overflow: hidden;
+    background: var(--color-red);
+    color: var(--color-cream);
+  }
+
+  .disclaimer {
+    position: absolute;
+    z-index: 2;
+    top: 7vh;
+    left: var(--page-margin);
+    font-size: 14px;
+  }
+
+  .ingredient {
+    position: absolute;
+    width: clamp(80px, 13vw, 210px);
+  }
+
+  .brand {
+    position: absolute;
+    right: 0;
+    bottom: -0.1em;
+    left: 0;
+    font-size: 38vw;
+    line-height: 0.8;
+    text-align: center;
+  }
+</style>

@@ -1,4 +1,5 @@
 import { gsap, MOBILE_QUERY, MOTION_QUERY, ScrollTrigger } from '../lib/motion';
+import { closingScene } from './closing-scene';
 import { diningRoomScene } from './dining-room-scene';
 import { heroScene } from './hero-scene';
 import { menuScene } from './menu-scene';
@@ -21,6 +22,7 @@ export function initScrollScenes(): void {
       ribbonScene();
       orderScene();
       reservationScene();
+      closingScene();
     });
 
   const refresh = () => {
