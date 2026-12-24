@@ -1,4 +1,5 @@
 import { gsap, MOBILE_QUERY, MOTION_QUERY, ScrollTrigger } from '../lib/motion';
+import { diningRoomScene } from './dining-room-scene';
 import { heroScene } from './hero-scene';
 import { menuScene } from './menu-scene';
 
@@ -13,6 +14,7 @@ export function initScrollScenes(): void {
       if (!conditions?.allowsMotion) return;
       heroScene();
       menuScene();
+      diningRoomScene(Boolean(conditions.isMobile));
     });
 
   const refresh = () => {
